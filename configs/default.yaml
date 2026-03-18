@@ -1,0 +1,80 @@
+# Default Configuration for Editable World Model
+
+# System settings
+system:
+  name: "Editable World Model"
+  version: "0.1.0"
+  debug: false
+  random_seed: 42
+
+# World Editor configuration
+editor:
+  enable_validation: true
+  collision_threshold: 0.01  # meters
+  max_history: 50  # Number of edits to keep in undo history
+
+  # Workspace bounds (in meters)
+  workspace:
+    min_bounds: [-2.0, -2.0, 0.0]
+    max_bounds: [2.0, 2.0, 2.0]
+
+# Failure Detection configuration
+failure_detector:
+  position_threshold: 0.05  # 5cm position error threshold
+  orientation_threshold: 0.1  # radians
+  state_change_threshold: 0.01
+
+# Memory System configuration
+memory:
+  embedding_dim: 128
+  use_vector_db: false  # Set to true to use FAISS
+
+  # Retrieval settings
+  retrieval:
+    default_k: 5
+    min_similarity: 0.5
+
+  # Consolidation settings
+  consolidation:
+    enabled: true
+    max_age_days: 7
+    min_access_count: 2
+
+# Experiment settings
+experiment:
+  output_dir: "experiments"
+  num_trials: 10
+
+  # Task settings
+  tasks:
+    default_max_steps: 10
+    default_time_limit: 300  # seconds
+
+  # Methods to compare
+  methods:
+    - etot
+    - etot_simple
+    - editable_wm
+    - editable_wm_no_mem
+
+# VLM settings (for integration with GPT-4o/Qwen2.5-VL)
+vlm:
+  provider: "openai"  # or "qwen"
+  model: "gpt-4o"
+  temperature: 0.7
+  max_tokens: 2000
+
+  # API settings (load from environment variables for security)
+  api_key: ${OPENAI_API_KEY}
+
+  # Prompt templates
+  prompts:
+    planning: "configs/prompts/planning.txt"
+    failure_analysis: "configs/prompts/failure_analysis.txt"
+    edit_suggestion: "configs/prompts/edit_suggestion.txt"
+
+# Logging
+logging:
+  level: "INFO"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: "logs/editable_wm.log"
